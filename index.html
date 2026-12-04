@@ -398,27 +398,30 @@ body {
   </div>
 </section>
 
-<!-- FINAL FORM SECTION -->
-<section class="final-form-section">
  <!-- FINAL FORM SECTION -->
 <section class="final-form-section">
   <div class="form">
     <p class="form-note">Request access to the first cohort.</p>
 
-    <form action="https://formspree.io/f/mkjbwaod" method="POST">
+    <form id="my-form" action="https://formspree.io/f/mkjbwaod" method="POST">
       <div class="form-row">
         <input
           type="email"
           name="email"
           placeholder="Enter your email"
           aria-label="Email address"
+          data-fs-field
           required
         />
-        <button type="submit">Apply for Access</button>
+        <button type="submit" data-fs-submit-btn>Apply for Access</button>
       </div>
     </form>
 
-    <p class="form-success">Thank you — we'll be in touch.</p>
+    <p class="form-success" data-fs-success>
+      Thank you — we'll be in touch.
+    </p>
+
+    <p data-fs-error></p>
   </div>
 
   <div class="footer">in development — 2026</div>
@@ -581,5 +584,17 @@ input.addEventListener("keydown", (e) => {
 });
 </script>
 
+  <script>
+  window.formspree = window.formspree || function () {
+    (formspree.q = formspree.q || []).push(arguments);
+  };
+
+  formspree('initForm', {
+    formElement: '#my-form',
+    formId: 'mkjbwaod'
+  });
+</script>
+
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>
