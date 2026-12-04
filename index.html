@@ -400,12 +400,24 @@ body {
 
 <!-- FINAL FORM SECTION -->
 <section class="final-form-section">
+ <!-- FINAL FORM SECTION -->
+<section class="final-form-section">
   <div class="form">
     <p class="form-note">Request access to the first cohort.</p>
-    <div class="form-row">
-      <input type="email" placeholder="Enter your email" aria-label="Email address"/>
-      <button type="button">Apply for Access</button>
-    </div>
+
+    <form action="https://formspree.io/f/mkjbwaod" method="POST">
+      <div class="form-row">
+        <input
+          type="email"
+          name="email"
+          placeholder="Enter your email"
+          aria-label="Email address"
+          required
+        />
+        <button type="submit">Apply for Access</button>
+      </div>
+    </form>
+
     <p class="form-success">Thank you — we'll be in touch.</p>
   </div>
 
